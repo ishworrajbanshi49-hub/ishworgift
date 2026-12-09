@@ -1,0 +1,6 @@
+{
+  "name": "Surprise Gift Box — ISSW ORISSO",
+  "description": "Interactive surprise gift box with bomb burst, blooming flower garden, and rocket fireworks revealing ISSW ORISSO RAJAPANSS RAJBANSHI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
