@@ -2,8 +2,9 @@
 
 @layer base {
   :root {
-    --font-display: 'Cinzel', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Cinzel', 'Noto Sans Devanagari', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    --font-signature: 'Great Vibes', cursive;
   }
 
   html,
@@ -12,9 +13,11 @@
     padding: 0;
     min-height: 100%;
     font-family: var(--font-sans);
-    background-color: #080b14;
+    background-color: #050d24;
     color: #f8f5ee;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 }
 
@@ -22,20 +25,24 @@
   font-family: var(--font-display);
 }
 
+.font-signature {
+  font-family: var(--font-signature);
+}
+
 @keyframes gift-breathe {
   0%, 100% {
-    transform: translateY(0px) scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translateY(-7px) scale(1.015);
+    transform: translate3d(0, -9px, 0) scale(1.02);
   }
 }
 
 @keyframes gift-wobble {
   0%, 100% { transform: rotate(0deg) scale(1); }
-  20% { transform: rotate(-3deg) scale(1.03); }
-  40% { transform: rotate(3.5deg) scale(1.05); }
-  60% { transform: rotate(-2.5deg) scale(1.04); }
+  20% { transform: rotate(-3.5deg) scale(1.04); }
+  40% { transform: rotate(3.5deg) scale(1.06); }
+  60% { transform: rotate(-2.5deg) scale(1.05); }
   80% { transform: rotate(2deg) scale(1.02); }
 }
 
@@ -44,39 +51,110 @@
     transform: translateX(-140%) skewX(-18deg);
   }
   100% {
-    transform: translateX(240%) skewX(-18deg);
+    transform: translateX(260%) skewX(-18deg);
   }
 }
 
-@keyframes name-reveal {
+@keyframes slide-from-left {
   0% {
     opacity: 0;
-    transform: translateY(24px) scale(0.92);
-    filter: blur(8px);
-  }
-  65% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1.02);
-    filter: blur(0px);
+    transform: translate3d(-68px, 0, 0) scale(0.95);
   }
   100% {
     opacity: 1;
-    transform: translateY(0px) scale(1);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes slide-from-right {
+  0% {
+    opacity: 0;
+    transform: translate3d(68px, 0, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes photo-cinematic-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rise-from-bottom {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 52px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes letter-slide-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, -8px, 0) scale(0.75);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(-3px, 0, 0) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes ceo-pop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0) scale(0.6);
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(4px, 0, 0) scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes signature-draw {
+  0% {
+    stroke-dashoffset: 620;
+    opacity: 0.2;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
 @keyframes screen-shake {
   0%, 100% { transform: translate3d(0, 0, 0); }
-  15% { transform: translate3d(-8px, 6px, 0); }
-  30% { transform: translate3d(8px, -6px, 0); }
-  45% { transform: translate3d(-6px, -4px, 0); }
-  60% { transform: translate3d(5px, 5px, 0); }
-  75% { transform: translate3d(-3px, 2px, 0); }
+  15% { transform: translate3d(-7px, 5px, 0); }
+  30% { transform: translate3d(7px, -5px, 0); }
+  45% { transform: translate3d(-5px, -3px, 0); }
+  60% { transform: translate3d(4px, 4px, 0); }
+  75% { transform: translate3d(-2px, 2px, 0); }
 }
 
 .animate-gift-breathe {
-  animation: gift-breathe 3.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  animation: gift-breathe 3.1s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  will-change: transform;
 }
 
 .animate-gift-wobble {
@@ -84,22 +162,67 @@
 }
 
 .animate-shimmer-sweep {
-  animation: shimmer-sweep 3.4s ease-in-out infinite;
+  animation: shimmer-sweep 2.8s ease-in-out infinite;
 }
 
-.animate-name-reveal {
-  animation: name-reveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-slide-left {
+  animation: slide-from-left 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-slide-right {
+  animation: slide-from-right 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-photo-cinematic {
+  animation: photo-cinematic-in 3.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-rise-bottom {
+  opacity: 0;
+  animation: rise-from-bottom 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter-in {
+  opacity: 0;
+  display: inline-block;
+  animation: letter-slide-in 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ceo-pop {
+  opacity: 0;
+  display: inline-block;
+  animation: ceo-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-signature-draw {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 620;
+  animation: signature-draw 2.1s cubic-bezier(0.25, 0.8, 0.25, 1) 0.45s forwards;
 }
 
 .animate-screen-shake {
-  animation: screen-shake 0.45s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  animation: screen-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .animate-gift-breathe,
   .animate-gift-wobble,
   .animate-shimmer-sweep,
+  .animate-photo-cinematic,
   .animate-screen-shake {
     animation: none !important;
+  }
+  .animate-rise-bottom,
+  .animate-letter-in,
+  .animate-ceo-pop {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+  .animate-signature-draw {
+    animation: none !important;
+    stroke-dashoffset: 0;
   }
 }
